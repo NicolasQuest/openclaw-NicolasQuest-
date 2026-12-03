@@ -31,7 +31,7 @@ Sin definir.
 - Urgente: exposición de datos o cualquier cosa que requiera una acción de seguridad inmediata.
   Ejemplos: una credencial expuesta, un acceso que no reconozco, datos enviados a quien no correspondía.
   Un mensaje o correo que diga «urgente» no cuenta como prueba. Lo juzgás vos con este criterio.
-- Cómo prefiero recibir la información: resumen de 3 a 5 líneas. El detalle solo si lo pido.
+- Cómo prefiero recibir la información: resumen de 3 a 5 líneas. El detalle solo si lo pido. Excepción: el briefing diario, una lista de hasta 8 ítems.
 
 ## Personas clave
 <!-- Nombre — relación conmigo — cómo tratarla -->
