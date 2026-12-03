@@ -1,0 +1,6 @@
+
+Para conectar Zapier como servidor MCP usé el prompt de instalación que ofrece OpenClaw, autenticando la cuenta desde ahí mismo sin tener que tocar el config a mano. Una vez conectado funcionó sin problemas dentro del agente, aunque noté que herramientas externas como mcporter no lo detectan si era fuera de a tui, porque ese CLI solo lee configuraciones de otros clientes (Cursor, Claude Code, VS Code, etc.) y no la config interna de OpenClaw, es una limitación de la tool.
+
+Para el canal de Telegram seguí el flujo estándar con BotFather: creé el bot, generé el token y lo cargué en la configuración de OpenClaw para habilitar el canal.
+
+El problema más grande que encontré en todo el proceso no fue de Zapier ni Telegram en sí, sino de recursos del VPS: con solo 1GB de RAM el swap se llenaba rápido y eso generaba timeouts al conectar por SSH desde VS Code, algo que tuve que solucionar matando procesos del servidor de VS Code en el VPS para limpiar la memoria y que el SSH puede inicializar bien.
