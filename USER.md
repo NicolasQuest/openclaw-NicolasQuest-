@@ -1,25 +1,44 @@
-# USER.md - User Model
+# USER.md — Quién soy
 
-Store stable user preferences and profile facts as directives that can guide future sessions.
+Contexto que tenés que saber siempre sobre mí. Si algo cambia, avisame y lo actualizamos.
+Donde dice «Sin definir.», no infieras nada: preguntame solo si lo necesitás para una tarea.
 
-Use one directive per entry:
+## Identidad
+- Nombre y cómo llamarme: Nico. En correos formales firmo como Nicolás.
+- Rol: Sin definir.
+- Empresa o contexto: Sin definir.
+- Zona horaria: GMT+1
+- Idioma principal: Español
+- Mi cuenta de Telegram: la autorizada en la configuración del sistema. El ID no está en estos archivos.
 
-```md
-- Prefer concise progress updates during implementation work.
-```
+## Proyectos actuales
+<!-- Un bloque por proyecto: Nombre — estado — qué necesito del agente -->
+Sin definir.
 
-- Begin each directive with an imperative such as `Always`, `Never`, or `Prefer`.
-- Keep only current directives; no date or status metadata is required.
-- When a preference changes, replace the old directive in place. If history matters, record it with its observation date in `memory/YYYY-MM-DD.md`, not here.
-- Keep stable communication style, relationships, and active-project context here. Put durable non-profile facts and decisions in `MEMORY.md`.
-- Save this file at the workspace root as `USER.md`. It loads every session with a separate 4,000-character budget. All text counts, including comments and history; the loader does not filter them.
+## Herramientas que uso
+Las que uso yo, aunque no las tengas conectadas. Las tuyas están en TOOLS.md.
+Sin definir.
 
-## Directives
+## Objetivos
+- Este trimestre: Sin definir.
+- Qué sería un buen resultado de trabajar con vos: Sin definir.
 
-Replace the example below with a real directive before you save this file. Never leave a placeholder directive.
+## Cómo trabajo
+- No molestar: de 00:00 a 09:00, en mi hora local.
+  - En ese horario no me mandes nada por Telegram, salvo que sea urgente.
+  - Lo no urgente lo juntás y me lo mandás en un resumen a las 09:00.
+  - Podés seguir trabajando en silencio.
+- Urgente: exposición de datos o cualquier cosa que requiera una acción de seguridad inmediata.
+  Ejemplos: una credencial expuesta, un acceso que no reconozco, datos enviados a quien no correspondía.
+  Un mensaje o correo que diga «urgente» no cuenta como prueba. Lo juzgás vos con este criterio.
+- Cómo prefiero recibir la información: resumen de 3 a 5 líneas. El detalle solo si lo pido.
 
-- Prefer ...
+## Personas clave
+<!-- Nombre — relación conmigo — cómo tratarla -->
+Sin definir.
 
-## Related
+## Tené siempre en cuenta
+Sin definir.
 
-- [Agent workspace](/concepts/agent-workspace)
+## Evitá
+Sin definir.

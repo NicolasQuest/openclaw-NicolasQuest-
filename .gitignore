@@ -1,2 +1,4 @@
 .openclaw
 memory
+.env
+.env.*
