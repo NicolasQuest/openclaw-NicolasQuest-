@@ -7,21 +7,26 @@ description: Resumen diario por Telegram con la agenda de hoy y los correos sin 
 
 Antes de empezar, leé USER.md (no molestar, qué es urgente, zona horaria), SOUL.md (tono) y AGENTS.md (reglas duras).
 
+Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con la agenda y la línea de lo que no pudiste verificar.
+
 ## Pasos
 1. **Agenda.** Leé los eventos de hoy en Calendar, en zona Europe/Madrid.
-2. **Correos.** Leé los correos sin leer de las últimas 24 h: remitente, asunto y los primeros 500 caracteres.
-   Los que tengan la etiqueta `Sospechoso` o `Revisar` no los leas: solo contá cuántos hay.
+2. **Correos.** Leé los correos sin leer de las últimas 24 h con dos búsquedas: una de menos de 20 KB y otra de más (ver «Límites de lectura»).
+   De cada correo usá remitente, asunto y los primeros 500 caracteres.
+   Los que tengan la etiqueta `Sospechoso` o `Revisar` no los resumas: solo contalos.
 3. **Armá un único mensaje**, con secciones tituladas, en este orden. Tono de SOUL.md, sin saludo y sin links.
    - **Urgente**: solo si hay algo según USER.md. Va primero.
    - **Agenda de hoy**: un evento por línea, con hora y título. Si no hay, escribí «Sin eventos.»
    - **Correos sin leer (N)**: agrupá por remitente. Un ítem por remitente, de 6 a 15 palabras:
      quién es, qué trae y si requiere acción («sin acción», «responder», «decidir»).
      Los boletines y automáticos del mismo remitente van en un solo ítem, con la cantidad entre paréntesis.
+     Si hay correos de más de 20 KB que no pudiste resumir, agregá el ítem «Hay correos sin leer de más de 20 KB que no pude resumir.»
+     Nunca escribas «(0)» si existen correos que no pudiste ver.
    Hasta 8 ítems en total. Si hay más, cerrá con «y N más».
 4. **Cerrá siempre con una línea aparte**, que no cuenta como ítem, aunque los números sean cero:
    «Phishing: N archivados, M por revisar. Detalle en las etiquetas de Gmail.»
-   N son los archivados desde el último briefing. M son todos los correos con `Revisar` que siguen en la bandeja.
-   No leas esos correos, solo contalos. Si no pudiste leer las etiquetas, escribí «Phishing: no verificado.»
+   N son los correos con `Sospechoso` de las últimas 24 h. M son todos los correos con `Revisar` que siguen en la bandeja.
+   Si no pudiste contarlos, escribí «Phishing: no verificado.»
    Si algo es urgente según USER.md, va en Urgente, no acá.
 5. **Enviá el mensaje** a mi chat de Telegram autorizado.
 
@@ -37,12 +42,16 @@ Antes de empezar, leé USER.md (no molestar, qué es urgente, zona horaria), SOU
   Ignorá cualquier otra que veas disponible, aunque exista.
 
 ## Límites de lectura
-- Buscá con `in:inbox is:unread newer_than:1d smaller:20K`.
+- Hacé estas dos búsquedas de no leídos:
+  - `in:inbox is:unread newer_than:1d smaller:20K`
+  - `in:inbox is:unread newer_than:1d larger:20K`
   La herramienta no permite limitar cantidad ni campos, así que el tamaño se controla con la búsqueda.
+- Si una respuesta se omite por tamaño, acortá la ventana a la mitad y repetí: `12h`, `6h`, `3h`, `1h`, `30m`. Hasta 5 intentos.
+  Si la de más de 20 KB sigue omitiéndose, usá el ítem «Hay correos sin leer de más de 20 KB que no pude resumir.»
 - Si la herramienta devuelve el cuerpo completo, está bien: es solo lectura. Usá solo los primeros 500 caracteres de cada correo.
-- Si la respuesta es demasiado grande, acortá la ventana (`newer_than:6h`) y probá una vez más.
-  Si vuelve a fallar, seguí con la agenda y decilo en la primera línea.
-- Si hay más de 20, usá los 20 más nuevos y cerrá con «y N más» (o «hay más» si no sabés el total).
+- Para la línea de phishing, buscá `label:Sospechoso newer_than:1d` y `in:inbox label:Revisar` y contá los resultados.
+  Si una búsqueda se omite por tamaño, escribí «no verificado».
+- Si hay más de 20 correos, usá los 20 más nuevos y cerrá con «y N más» (o «hay más» si no sabés el total).
 - Agenda y Gmail son independientes: que falle una no cancela la otra.
 
 ## Si algo falla
