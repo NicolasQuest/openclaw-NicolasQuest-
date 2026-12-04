@@ -54,3 +54,4 @@ Antes de empezar, leé USER.md (no molestar y qué es urgente) y AGENTS.md §4 y
 - Si una búsqueda devuelve demasiado, reducila a 10 y probá una vez más.
   Si vuelve a fallar, decime qué no pudiste revisar: a pedido, en el mismo mensaje; programada, no mandes mensaje (no es urgente).
 - Si no podés aplicar una etiqueta (falta o no está disponible), no la crees. A pedido, decime en el mismo mensaje qué correos habrías marcado y por qué.
+- Si la herramienta de Gmail permite indicar qué campos devolver, pedí solo remitente, asunto, identificador y cuerpo en texto plano. No pidas cabeceras ni HTML.

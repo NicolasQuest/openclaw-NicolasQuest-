@@ -40,6 +40,7 @@ Antes de empezar, leé USER.md (no molestar, qué es urgente, zona horaria), SOU
 - Si hay más de 20, usá los 20 más nuevos y cerrá con «y N más» (o «hay más» si no sabés el total).
 - Si una respuesta es demasiado grande o falla, reintentá una vez con máximo 10 resultados. Si vuelve a fallar, seguí con las otras fuentes.
 - Agenda y Gmail son independientes: que falle una no cancela la otra.
+- Si la herramienta de Gmail permite indicar qué campos devolver, pedí solo remitente, asunto, identificador y cuerpo en texto plano. No pidas cabeceras ni HTML.
 
 ## Si algo falla
 - Enviar el briefing es obligatorio, aunque falle una fuente. No enviarlo es el peor resultado.
