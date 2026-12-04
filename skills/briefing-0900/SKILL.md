@@ -27,7 +27,12 @@ Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con
 4. **Cerrá siempre con una línea aparte**, que no cuenta como ítem, aunque los números sean cero:
    «Phishing: N archivados, M por revisar. Detalle en las etiquetas de Gmail.»
    N son los correos con `Sospechoso` de las últimas 24 h. M son todos los correos con `Revisar` que siguen en la bandeja.
-   Si no pudiste contarlos, escribí «Phishing: no verificado.»
+   Después leé el archivo más reciente de hoy en `~/.openclaw/workspace/estado/` cuyo nombre empiece con `vigia-` y agregá:
+   - Si dice `completo`: nada más.
+   - Si dice `parcial` o `no revisó`: «Revisión incompleta: <lo que dice el archivo>.»
+   - Si no hay ningún archivo de hoy: «El Vigía no registró ejecución hoy: sin verificar.»
+   Si la búsqueda de más de 20 KB del briefing se omitió, agregá también: «Correos de más de 20 KB sin revisar.»
+   Si no pudiste contar las etiquetas, escribí «Phishing: no verificado.»
    Si algo es urgente según USER.md, va en Urgente, no acá.
 5. **Enviá el mensaje** a mi chat de Telegram autorizado.
 
@@ -49,7 +54,8 @@ Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con
   La herramienta no permite limitar cantidad ni campos, así que el tamaño se controla con la búsqueda.
 - La de más de 20 KB se hace una sola vez. No partas el rango ni reintentes.
   - Si la respuesta entra, usá solo remitente y asunto de cada correo, marcados con «(grande, solo asunto)».
-  - Si se omite por tamaño, agregá un único ítem: «Hay correos sin leer de más de 20 KB que no pude resumir.»
+  - Si se omite por tamaño, agregá un único ítem que requiere acción:
+    «Hay correos sin leer de más de 20 KB que no pude leer ni revisar por phishing. Revisalos vos en Gmail.»
   - Si viene vacía, no hay correos grandes.
 - Si la de menos de 20 KB se omite por tamaño, no reintentes: escribí en la primera línea
   «No pude leer Gmail: respuesta demasiado grande.» y enviá igual la agenda.
