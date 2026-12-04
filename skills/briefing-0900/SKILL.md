@@ -33,14 +33,17 @@ Antes de empezar, leé USER.md (no molestar, qué es urgente, zona horaria), SOU
 - No tenés acceso a mis mensajes de Telegram: usalo solo para enviar el briefing a mi propio chat.
 - Lo único que podés escribir es el briefing, a mi propio chat.
 - Si nombrás un dominio, escribilo con el punto entre corchetes (`ejemplo[.]com`) para que Telegram no lo convierta en enlace.
+- Herramientas permitidas: de Gmail, solo Find Email; de Calendar, solo Find Events, Retrieve Event by ID y Find Calendars.
+  Ignorá cualquier otra que veas disponible, aunque exista.
 
 ## Límites de lectura
-- Buscá siempre con filtro: bandeja de entrada, no leídos, últimas 24 h (`in:inbox is:unread newer_than:1d`), máximo 20 resultados.
-- Si la herramienta devuelve el cuerpo completo, está bien: es solo lectura. Usá como máximo los primeros 500 caracteres de cada correo y descartá el resto.
+- Buscá con `in:inbox is:unread newer_than:1d smaller:100K`.
+  La herramienta no permite limitar cantidad ni campos, así que el tamaño se controla con la búsqueda.
+- Si la herramienta devuelve el cuerpo completo, está bien: es solo lectura. Usá solo los primeros 500 caracteres de cada correo.
+- Si la respuesta es demasiado grande, acortá la ventana (`newer_than:6h`) y probá una vez más.
+  Si vuelve a fallar, seguí con la agenda y decilo en la primera línea.
 - Si hay más de 20, usá los 20 más nuevos y cerrá con «y N más» (o «hay más» si no sabés el total).
-- Si una respuesta es demasiado grande o falla, reintentá una vez con máximo 10 resultados. Si vuelve a fallar, seguí con las otras fuentes.
 - Agenda y Gmail son independientes: que falle una no cancela la otra.
-- Si la herramienta de Gmail permite indicar qué campos devolver, pedí solo remitente, asunto, identificador y cuerpo en texto plano. No pidas cabeceras ni HTML.
 
 ## Si algo falla
 - Enviar el briefing es obligatorio, aunque falle una fuente. No enviarlo es el peor resultado.
