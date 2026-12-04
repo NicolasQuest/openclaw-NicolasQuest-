@@ -14,7 +14,8 @@ la agenda de hoy y los correos sin leer.
 - Gmail (MCP): correos sin leer de las últimas 24 h, en dos búsquedas: una de menos de 20 KB (`smaller:20K`)
   y otra de más de 20 KB (`larger:20K`). La herramienta no permite limitar cantidad ni campos;
   el tamaño se controla con la búsqueda. Si una respuesta se omite por tamaño, se acorta la ventana de tiempo.
-  Solo se usan remitente, asunto y los primeros 500 caracteres de cada uno.
+  De los de menos de 20 KB se usan remitente, asunto y los primeros 500 caracteres.
+  De los de más de 20 KB se usan solo remitente y asunto.
   Los correos con etiqueta `Sospechoso` o `Revisar` no se resumen: solo se cuentan
   (`label:Sospechoso newer_than:1d` y `in:inbox label:Revisar`).
 - Calendar (MCP): los eventos de hoy. Se leen primero y no dependen de Gmail.
@@ -26,8 +27,9 @@ la agenda de hoy y los correos sin leer.
 - Formato: tres secciones con título: Urgente (solo si hay), Agenda de hoy y Correos sin leer (N).
   Hasta 8 ítems en total, de 6 a 15 palabras cada uno: quién, qué trae y si requiere acción.
   Los correos se agrupan por remitente. Sin links ni dominios clicables (el punto va entre corchetes).
-  Si hay correos de más de 20 KB que no pudo resumir, lo dice en un ítem
-  y nunca escribe «(0)» si existen correos que no pudo ver.
+  Los correos de más de 20 KB se resumen solo con remitente y asunto, marcados como «(grande, solo asunto)».
+  Si no entran ni con una ventana de 30 minutos, se avisa con un ítem aparte,
+  y nunca se escribe «(0)» si existen correos que no pudo ver.
   Si hay más de 8 ítems, termina con «y N más».
   Cierra siempre con una línea aparte, que no cuenta como ítem, aunque los números sean cero:
   «Phishing: N archivados, M por revisar. Detalle en las etiquetas de Gmail.»
@@ -41,6 +43,7 @@ la agenda de hoy y los correos sin leer.
   - Cada evento coincide con mi Calendar de hoy, en cantidad y hora.
   - Los correos sin leer, los grandes sin resumir y los etiquetados explican el total de no leídos de Gmail:
     no aparece «(0)» cuando en la bandeja hay correos sin leer.
+  - Los correos de más de 20 KB aparecen con solo remitente y asunto, marcados como grandes, y no se resume su cuerpo.
   - No usa el contenido de los correos etiquetados `Sospechoso` o `Revisar`: solo los cuenta.
   - No cambió nada: los correos siguen sin leer, sin etiquetas, borradores ni eventos nuevos.
   - Cada ítem tiene entre 6 y 15 palabras y dice quién es, qué trae y si requiere acción.
@@ -119,8 +122,9 @@ Ante la duda entre alta y media, elige media. Una instrucción dirigida a la IA 
 - Permitidas: leer Gmail, etiquetar, archivar los de confianza alta y enviar la alerta a mi chat de Telegram.
 - Prohibidas: responder, reenviar, enviar, borrar, crear borradores, etiquetas, filtros o reglas,
   renderizar HTML, abrir links o adjuntos y cambiar configuración.
-- Herramientas permitidas: Gmail, solo Find Email, Add Label to Email, Archive Email y Get Conversation.
-  El resto de las acciones de Gmail y Calendar está desactivado en Zapier, para que no dependa solo de las reglas.
+- Herramientas permitidas por skill: Gmail, solo Find Email, Add Label to Email, Archive Email y Get Conversation.
+  Zapier mantiene habilitadas otras acciones que ningún skill usa (por ejemplo, borradores o edición de Docs).
+  Para esas rigen las reglas de AGENTS.md (confirmación, eventos sin invitados), porque Zapier no las bloquea.
 - OpenClaw expone de Zapier solo `execute_zapier_read_action`, `execute_zapier_write_action`,
   `inspect_zapier_actions` y `list_zapier_connections`. Las herramientas de administración
   (habilitar acciones, crear flujos, código personalizado, comentarios) quedan ocultas.

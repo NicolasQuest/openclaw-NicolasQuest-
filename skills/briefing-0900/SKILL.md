@@ -12,7 +12,8 @@ Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con
 ## Pasos
 1. **Agenda.** Leé los eventos de hoy en Calendar, en zona Europe/Madrid.
 2. **Correos.** Leé los correos sin leer de las últimas 24 h con dos búsquedas: una de menos de 20 KB y otra de más (ver «Límites de lectura»).
-   De cada correo usá remitente, asunto y los primeros 500 caracteres.
+   De cada correo de menos de 20 KB usá remitente, asunto y los primeros 500 caracteres.
+   De cada correo de más de 20 KB usá solo remitente y asunto, e ignorá el cuerpo.
    Los que tengan la etiqueta `Sospechoso` o `Revisar` no los resumas: solo contalos.
 3. **Armá un único mensaje**, con secciones tituladas, en este orden. Tono de SOUL.md, sin saludo y sin links.
    - **Urgente**: solo si hay algo según USER.md. Va primero.
@@ -20,7 +21,8 @@ Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con
    - **Correos sin leer (N)**: agrupá por remitente. Un ítem por remitente, de 6 a 15 palabras:
      quién es, qué trae y si requiere acción («sin acción», «responder», «decidir»).
      Los boletines y automáticos del mismo remitente van en un solo ítem, con la cantidad entre paréntesis.
-     Si hay correos de más de 20 KB que no pudiste resumir, agregá el ítem «Hay correos sin leer de más de 20 KB que no pude resumir.»
+     Los de más de 20 KB: solo remitente y asunto, marcados con «(grande, solo asunto)».
+     Si ni con una ventana de 30 minutos entra alguno, escribí «Hay correos sin leer de más de 20 KB que no pude ver.»
      Nunca escribas «(0)» si existen correos que no pudiste ver.
    Hasta 8 ítems en total. Si hay más, cerrá con «y N más».
 4. **Cerrá siempre con una línea aparte**, que no cuenta como ítem, aunque los números sean cero:
@@ -47,7 +49,8 @@ Hacé la agenda primero y guardala. Si Gmail falla, enviá igual el briefing con
   - `in:inbox is:unread newer_than:1d larger:20K`
   La herramienta no permite limitar cantidad ni campos, así que el tamaño se controla con la búsqueda.
 - Si una respuesta se omite por tamaño, acortá la ventana a la mitad y repetí: `12h`, `6h`, `3h`, `1h`, `30m`. Hasta 5 intentos.
-  Si la de más de 20 KB sigue omitiéndose, usá el ítem «Hay correos sin leer de más de 20 KB que no pude resumir.»
+  Con los correos de más de 20 KB que entren, usá solo remitente y asunto.
+  Si la búsqueda de más de 20 KB sigue omitiéndose, usá el ítem «Hay correos sin leer de más de 20 KB que no pude ver.»
 - Si la herramienta devuelve el cuerpo completo, está bien: es solo lectura. Usá solo los primeros 500 caracteres de cada correo.
 - Para la línea de phishing, buscá `label:Sospechoso newer_than:1d` y `in:inbox label:Revisar` y contá los resultados.
   Si una búsqueda se omite por tamaño, escribí «no verificado».
