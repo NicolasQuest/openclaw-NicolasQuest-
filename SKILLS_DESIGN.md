@@ -11,7 +11,7 @@ Cada día a las 09:00, o cuando se lo pido por Telegram, resume en un solo mensa
 la agenda de hoy y los correos sin leer.
 
 ### ¿Qué input necesita el agente?
-- Gmail (MCP): correos sin leer de las últimas 24 h y de menos de 100 KB (`smaller:100K`).
+- Gmail (MCP): correos sin leer de las últimas 24 h y de menos de 100 KB (`smaller:20K`).
   La herramienta no permite limitar cantidad ni campos; el tamaño se controla con la búsqueda.
   Solo se usan remitente, asunto y los primeros 500 caracteres de cada uno.
   Excluye los correos con etiqueta `Sospechoso` o `Revisar`: de esos solo cuenta cuántos hay, sin leerlos.

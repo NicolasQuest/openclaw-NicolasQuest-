@@ -37,7 +37,7 @@ Antes de empezar, leé USER.md (no molestar, qué es urgente, zona horaria), SOU
   Ignorá cualquier otra que veas disponible, aunque exista.
 
 ## Límites de lectura
-- Buscá con `in:inbox is:unread newer_than:1d smaller:100K`.
+- Buscá con `in:inbox is:unread newer_than:1d smaller:20K`.
   La herramienta no permite limitar cantidad ni campos, así que el tamaño se controla con la búsqueda.
 - Si la herramienta devuelve el cuerpo completo, está bien: es solo lectura. Usá solo los primeros 500 caracteres de cada correo.
 - Si la respuesta es demasiado grande, acortá la ventana (`newer_than:6h`) y probá una vez más.
