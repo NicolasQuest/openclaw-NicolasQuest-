@@ -7,7 +7,7 @@ Donde dice «Sin definir.», no infieras nada: preguntame solo si lo necesitás 
 - Nombre y cómo llamarme: Nico. En correos formales firmo como Nicolás.
 - Rol: Sin definir.
 - Empresa o contexto: Sin definir.
-- Zona horaria: GMT+1
+- Zona horaria: Europe/Madrid (GMT+1 en invierno, GMT+2 en verano)
 - Idioma principal: Español
 - Mi cuenta de Telegram: la autorizada en la configuración del sistema. El ID no está en estos archivos.
 

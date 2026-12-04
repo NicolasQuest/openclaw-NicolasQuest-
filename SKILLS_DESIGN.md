@@ -3,10 +3,10 @@
 ## Skill 1: briefing-0900
 
 Junta la agenda del día, lo que llegó de noche y los pendientes en un solo mensaje.
-Herramientas: Calendar, Gmail, Telegram. Respeta el no molestar de 00:00 a 09:00 y usa GMT+1.
+Herramientas: Calendar, Gmail, Telegram. Respeta el no molestar de 00:00 a 09:00 y usa GMT+1 en invierno, GMT+2 en verano
 
 ### ¿Qué hace esta skill?
-Cada día a las 09:00 (GMT+1), o cuando se lo pido por Telegram, resume en un solo mensaje
+Cada día a las 09:00, o cuando se lo pido por Telegram, resume en un solo mensaje
 la agenda de hoy, los correos sin leer y los mensajes de Telegram sin leer.
 
 ### ¿Qué input necesita el agente?
@@ -25,7 +25,7 @@ la agenda de hoy, los correos sin leer y los mensajes de Telegram sin leer.
   «Phishing: N sospechosos archivados, M por revisar. Detalle en las etiquetas de Gmail.»
 - Destino: un mensaje de Telegram a mi chat.
 - Cómo sabré que funcionó:
-  - Llegó un único mensaje a mi Telegram, a las 09:00 en GMT+1.
+  - Llegó un único mensaje a mi Telegram, a las 09:00.
   - Cada evento coincide con mi Calendar de hoy, en cantidad y hora.
   - Los correos sin leer más los etiquetados coinciden con el total de Gmail.
   - No leyó el contenido de los correos etiquetados `Sospechoso` o `Revisar`.
