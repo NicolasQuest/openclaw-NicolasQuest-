@@ -146,3 +146,28 @@ Nico indicó que corroboró también la skill y su resultado con Postman.
 ### Nota sobre la paginación
 
 En una ejecución previa el offset avanzó usando el número de slugs únicos, causando solapamientos y dejando posiciones sin recorrer. Se corrigió para avanzar según la cantidad bruta recibida en cada página y deduplicar solo después. En la prueba completa se recibieron 1.162 registros en páginas de 100 (11 páginas) y 62 (página final), con 934 slugs únicos.
+
+---
+
+## Registro adicional: `4geeks-ai-task-feedback` (reorientada como tareas no aprobadas)
+
+### Prompt de Nico
+
+**Idea inicial:** crear una skill que revise el feedback de las tareas desaprobadas o pendientes y lo convierta en una todo list de fixes; es decir, entender qué correcciones hacen falta y qué conviene abordar primero,el orden de visualización primero desaprobadas luego pendientes.
+
+### Qué hace
+
+Lista únicamente las tareas no aprobadas del cohorte indicado por `COHORT_4GEEKS`: primero las rechazadas que requieren corrección y luego las pendientes de revisión. No repite las aprobadas ni inventa arreglos. Incluye la `description` que devuelve la API, incluso cuando está vacía, y ordena dentro de cada grupo por fecha límite si existe; si no, conserva el orden de la API. Usa los valores `TOKEN_4GEEKS` y `COHORT_4GEEKS` desde sus asignaciones exactas en el `.env` autorizado, sin mostrarlos ni registrarlos. Las instrucciones internas de la skill están en inglés y la salida al usuario en español.
+
+### Endpoints utilizados
+
+- `GET /v1/assignment/user/me/task?cohort=<COHORT_4GEEKS>&limit=100&offset=0`, con paginación validada.
+- `GET /v1/assignment/task/{task_id}` para consultar el detalle y la descripción de las tareas seleccionadas.
+- Solo lecturas autenticadas; no se entregan ni modifican tareas.
+
+### Resultado de prueba enviado en el chat
+
+> La skill encontró **2 tareas no aprobadas** entre 8 del cohorte. Ambas figuran como `task_status=DONE` y `revision_status=PENDING`; las dos tienen `description` vacía y no hay tareas rechazadas. No había fechas límite, por lo que se mantuvo el orden del listado de la API. La respuesta confirmó el filtro de cohorte y la paginación completa.
+>
+> - **Setting Up Your Personal AI Agent with OpenClaw** — PROJECT; pendiente de revisión; descripción vacía; entregada el 5 de diciembre de 2026.
+> - **Connect Your Agent: Telegram, Google Drive & Calendar** — PROJECT; pendiente de revisión; descripción vacía; entregada el 3 de diciembre de 2026.
