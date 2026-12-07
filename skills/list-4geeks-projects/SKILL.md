@@ -9,12 +9,12 @@ Fetch Nico's assigned tasks from the BreatheCode API and present only PROJECT ta
 
 ## Configuration and safety
 - Base URL: `https://breathecode.herokuapp.com`.
-- Read `TOKEN_4GEEKS` only from the runtime environment; never inspect `.env` or other configuration files, and never reveal, log, or include the token in output or URLs.
+- Read `TOKEN_4GEEKS` only from the authorized 4Geeks `.env` configuration: inspect only the exact `TOKEN_4GEEKS=...` assignment needed; do not read other variables or file contents. Keep it only in memory for the request; never reveal, log, copy elsewhere, or include it in URLs.
 - Use read-only `GET` requests only. Do not update, deliver, submit, or change assignments.
 - Do not expose unrelated personal profile details.
 
 ## Procedure
-1. Confirm `TOKEN_4GEEKS` is set and non-empty in the runtime. If missing, stop and report that; do not look elsewhere for it.
+1. Obtain `TOKEN_4GEEKS` from the authorized 4Geeks `.env` file as described above. If unavailable or empty, stop and report that without revealing its value.
 2. Request `GET /v1/assignment/user/me/task?task_type=PROJECT&limit=100&offset=0` from the configured base URL, with `Authorization: Token <TOKEN_4GEEKS>` and `Accept: application/json`. Do not follow redirects to a different host. Make no automatic retries.
 3. If the response indicates more pages (for example, a full page of 100 and pagination metadata), fetch subsequent pages with increasing `offset`, one request per page, until complete. If pagination shape is unclear or an error occurs, stop and report incomplete results rather than guessing.
 4. Parse the task list and include one entry per project task, using the project/task title and available cohort or due-date context only when helpful. Do not call detail endpoints unless Nico specifically asks for details.
