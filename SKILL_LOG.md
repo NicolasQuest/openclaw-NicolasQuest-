@@ -112,7 +112,6 @@ Las precisiones posteriores también formaron parte del diseño: «Modifiquemos 
 
 La consulta de actividad `GET /v1/activity/cohort/{cohort_id}` se probó durante el desarrollo, pero BreatheCode denegó `read_activity` para la academia 6; no forma parte de la consulta de progreso final.
 
-Los resultados de prueba reflejan consultas realizadas el 7 de diciembre de 2026; los estados pueden cambiar con nuevas entregas o revisiones.
 
 ---
 
@@ -141,6 +140,8 @@ Consulta el catálogo de tecnologías de 4Geeks, recorre la paginación hasta cu
 > - **Apoyo de datos e infraestructura:** Pandas, procesamiento y análisis de datos, bases de datos, SQL, SQLAlchemy y AWS.
 >
 > La clasificación es una inferencia basada en los nombres y descripciones del catálogo. No demuestra qué cursaste ni tu nivel de dominio.
+
+Nico indicó que corroboró también la skill y su resultado con Postman.
 
 ### Nota sobre la paginación
 
