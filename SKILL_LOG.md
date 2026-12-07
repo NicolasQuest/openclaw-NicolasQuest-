@@ -113,3 +113,35 @@ Las precisiones posteriores también formaron parte del diseño: «Modifiquemos 
 La consulta de actividad `GET /v1/activity/cohort/{cohort_id}` se probó durante el desarrollo, pero BreatheCode denegó `read_activity` para la academia 6; no forma parte de la consulta de progreso final.
 
 Los resultados de prueba reflejan consultas realizadas el 7 de diciembre de 2026; los estados pueden cambiar con nuevas entregas o revisiones.
+
+---
+
+## Registro adicional: `4geeks-ai-tech-stack`
+
+### Prompt de Nico, literal
+
+«Creemos una nueva skill que apunte a este endpoint: /v1/registry/technology Utilizando mi token de 4 geeks en el header. El objetivo es revisar el stack tech que devuelve en el JSON y filtrarlos en relación a los que se corresponden con mi formación actual de AI ENGINEERING».
+
+### Qué hace
+
+Consulta el catálogo de tecnologías de 4Geeks, recorre la paginación hasta cubrir los registros informados por la API, deduplica por slug para el análisis y clasifica las tecnologías relacionadas temática o indirectamente con AI Engineering. La relación se infiere de los nombres y descripciones; el catálogo no demuestra qué cursó Nico ni su nivel de dominio.
+
+### Endpoints utilizados
+
+- `GET https://breathecode.herokuapp.com/v1/registry/technology?limit=100&offset=<n>`
+- Se utiliza `TOKEN_4GEEKS` en el header `Authorization: Token …`; el valor nunca se documenta.
+- Paginación observada: offsets 0, 100, 200, …, 1.100. Doce páginas en total; la última devolvió 62 registros.
+
+### Resultado de prueba enviado en el chat
+
+> La ejecución consultó las 12 páginas: **1.162 registros brutos y 934 tecnologías únicas** tras deduplicar por slug.
+>
+> - **Directamente relevantes:** Python, Machine Learning, Data Science, IA generativa, LLMs, ingeniería de prompts, MCP, feature engineering y regresiones.
+> - **Agentes y aplicaciones de IA:** automatización con IA, coding agents, workflows, personalización y memoria de agentes; también LLM Security y FastMCP.
+> - **Apoyo de datos e infraestructura:** Pandas, procesamiento y análisis de datos, bases de datos, SQL, SQLAlchemy y AWS.
+>
+> La clasificación es una inferencia basada en los nombres y descripciones del catálogo. No demuestra qué cursaste ni tu nivel de dominio.
+
+### Nota sobre la paginación
+
+En una ejecución previa el offset avanzó usando el número de slugs únicos, causando solapamientos y dejando posiciones sin recorrer. Se corrigió para avanzar según la cantidad bruta recibida en cada página y deduplicar solo después. En la prueba completa se recibieron 1.162 registros en páginas de 100 (11 páginas) y 62 (página final), con 934 slugs únicos.
